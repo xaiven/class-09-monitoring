@@ -11,7 +11,7 @@ spec:
       app: python-app
   namespaceSelector:
     matchNames:
-      - default
+      - monitoring
   endpoints:
     - port: http
       interval: 15s
