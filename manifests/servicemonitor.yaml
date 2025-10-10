@@ -1,7 +1,7 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: python-app-sm
+  name: python-app-servicemonitor
   labels:
     release: prometheus-stack
 spec:
@@ -9,8 +9,9 @@ spec:
     matchLabels:
       app: python-app
   namespaceSelector:
-    any: true
+    matchNames:
+      - default
   endpoints:
-  - port: http
-    path: /metrics
-    interval: 15s
+    - port: http
+      interval: 15s
+

@@ -1,8 +1,10 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
-  name: python-app-rules
+  name: python-app-rule
   labels:
+    release: prometheus-stack
+    app: python-app
     prometheus: kube-prometheus
     role: alert-rules
 spec:
