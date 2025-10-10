@@ -1,13 +1,13 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
-  name: python-app-rules
+  name: python-app-rule
   namespace: monitoring
   labels:
     release: prometheus-stack
 spec:
   groups:
-  - name: python-app.rules
+  - name: python-app.rule
     rules:
     - alert: PythonAppHighRestart
       expr: increase(kube_pod_container_status_restarts_total{app="python-app"}[5m]) > 1
