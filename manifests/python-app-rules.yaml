@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: python-app-rules
+  namespace: monitoring
+spec:
+  groups:
+  - name: python-app.rules
+    rules:
+    - alert: PythonAppHighRestart
+      expr: increase(kube_pod_container_status_restarts_total{app="python-app"}[5m]) > 1
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Python app is restarting too often"
+        description: "Pod {{ $labels.pod }} has restarted more than once in the last 5 minutes."
