@@ -2,6 +2,11 @@ from flask import Flask
 import os
 import time
 import random
+from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
+
+@app.route("/metrics")
+def metrics():
+    return generate_latest()
 
 app = Flask(__name__)
 @app.route('/')

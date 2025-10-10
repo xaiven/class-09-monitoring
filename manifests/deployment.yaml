@@ -15,20 +15,21 @@ spec:
         app: python-app
     spec:
       containers:
-      - name: python
+      - name: python-app
         image: my-python-app:latest
         imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 8080
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 8080
-          initialDelaySeconds: 5
-          periodSeconds: 5
+        - containerPort: 5000
+          name: http
         livenessProbe:
           httpGet:
             path: /health
-            port: 8080
+            port: 5000
           initialDelaySeconds: 10
           periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
